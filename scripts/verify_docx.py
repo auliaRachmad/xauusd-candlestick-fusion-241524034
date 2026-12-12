@@ -8,6 +8,7 @@ Checks:
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 from docx import Document
@@ -33,7 +34,7 @@ EXPECTED_FILES = {
     15: "Modul 15/Mini_Proposal_Penelitian_241524034.docx",
 }
 
-FORBIDDEN = ["TODO", "TBD", "XXXX", ". . . .", "Lorem ipsum"]
+FORBIDDEN_PATTERNS = [r"\bTODO\b", r"\bTBD\b", r"\bXXXX\b", r"\.\s+\.\s+\.\s+\.", r"Lorem ipsum"]
 
 
 def verify_all() -> int:
@@ -57,9 +58,9 @@ def verify_all() -> int:
                         all_text_parts.append(txt)
 
         full_text = "\n".join(all_text_parts)
-        for bad in FORBIDDEN:
-            if bad in full_text:
-                errors.append(f"[Modul {mod_idx}] Found forbidden placeholder '{bad}' in {p.name}")
+        for pat in FORBIDDEN_PATTERNS:
+            if re.search(pat, full_text):
+                errors.append(f"[Modul {mod_idx}] Found forbidden placeholder matching '{pat}' in {p.name}")
 
         if empty_cells > 0:
             errors.append(f"[Modul {mod_idx}] Found {empty_cells} blank table cell(s) in {p.name}")
