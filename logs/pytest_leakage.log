@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Toruu\Kuliah\Semester5\Metodologi Penelitian\Praktek\project_xauusd\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Toruu\Kuliah\Semester5\Metodologi Penelitian\Praktek\project_xauusd
+collecting ... collected 4 items
+
+tests/test_leakage.py::test_ohlc_integrity_real_datasets PASSED          [ 25%]
+tests/test_leakage.py::test_chronological_embargo_no_overlap PASSED      [ 50%]
+tests/test_leakage.py::test_scaler_fit_only_on_train PASSED              [ 75%]
+tests/test_leakage.py::test_features_and_candlestick_image_causality PASSED [100%]
+
+============================= 4 passed in 15.67s ==============================
