@@ -71,7 +71,19 @@ def verify_all() -> int:
             errors.append(f"[Modul {mod_idx}] Expected at least 1 embedded image in {p.name}")
 
         if mod_idx == 15:
-            for req in ("BAB I", "BAB II", "BAB III", "DAFTAR PUSTAKA", "10.1007/s00521-020-04867-x", "10.1109/iatmsi68868.2026.11465944"):
+            for req in (
+                "BAB I",
+                "BAB II",
+                "BAB III",
+                "DAFTAR PUSTAKA",
+                "LAMPIRAN A",
+                "LAMPIRAN B",
+                "LAMPIRAN C",
+                "Repository_Kode_dan_Output_project_xauusd_241524034.zip",
+                "evaluation_log.md",
+                "10.1007/s00521-020-04867-x",
+                "10.1109/iatmsi68868.2026.11465944",
+            ):
                 if req not in full_text:
                     errors.append(f"[Modul 15] Missing required section/reference '{req}'")
 
