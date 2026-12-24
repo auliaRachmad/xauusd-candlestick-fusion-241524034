@@ -8,8 +8,10 @@
 | **Peneliti / NIM** | **Aulia Rachmad Adiwinarta** (`241524034`) |
 | **Program Studi** | Sarjana Terapan (D4) Teknik Informatika — JTK POLBAN |
 | **Mata Kuliah** | `25TI3102` Metodologi Penelitian (Semester 5, TA 2026/2027) |
+| **Repositori GitHub** | [`auliaRachmad/xauusd-candlestick-fusion-241524034`](https://github.com/auliaRachmad/xauusd-candlestick-fusion-241524034) |
 | **Lingkungan Eksekusi** | Python `3.11.9` · PyTorch `2.6.0+cu124` · NVIDIA GeForce RTX 4050 Laptop GPU |
-| **Audit Kebocoran Data** | `pytest -v tests/test_leakage.py` → **4/4 PASSED** (`logs/pytest_leakage.log`) |
+| **Audit Kebocoran Data** | `pytest -v tests/test_leakage.py` → **4/4 PASSED** ([`logs/pytest_leakage.log`](logs/pytest_leakage.log)) |
+| **Verifikasi Anti-Leakage** | [`src/dataset.py`](src/dataset.py) · [`src/features.py`](src/features.py) · [`src/candle_renderer.py`](src/candle_renderer.py) · [`src/evaluate.py`](src/evaluate.py) · [`tests/test_leakage.py`](tests/test_leakage.py) |
 | **Log Evaluasi Lengkap** | [`logs/evaluation_log.md`](logs/evaluation_log.md) |
 | **Lisensi** | [MIT License](LICENSE) *(data historis `GC=F` Yahoo Finance untuk riset akademik non-komersial)* |
 

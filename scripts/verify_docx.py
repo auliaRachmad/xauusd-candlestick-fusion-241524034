@@ -70,6 +70,16 @@ def verify_all() -> int:
         if mod_idx in (7, 8, 13, 14, 15) and n_imgs == 0:
             errors.append(f"[Modul {mod_idx}] Expected at least 1 embedded image in {p.name}")
 
+        if mod_idx == 14:
+            for req in (
+                "https://github.com/auliaRachmad/xauusd-candlestick-fusion-241524034",
+                "Muhammad Azzar MannalHadi",
+                "tests/test_leakage.py",
+                "Log Revisi Berdasarkan Masukan Peer-Review",
+            ):
+                if req not in full_text:
+                    errors.append(f"[Modul 14] Missing required peer-review/GitHub item '{req}'")
+
         if mod_idx == 15:
             for req in (
                 "BAB I",
@@ -79,6 +89,9 @@ def verify_all() -> int:
                 "LAMPIRAN A",
                 "LAMPIRAN B",
                 "LAMPIRAN C",
+                "https://github.com/auliaRachmad/xauusd-candlestick-fusion-241524034",
+                "Muhammad Azzar MannalHadi",
+                "tests/test_leakage.py",
                 "Repository_Kode_dan_Output_project_xauusd_241524034.zip",
                 "evaluation_log.md",
                 "10.1007/s00521-020-04867-x",

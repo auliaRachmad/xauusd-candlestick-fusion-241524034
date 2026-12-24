@@ -43,6 +43,9 @@ from docx_helpers import (
     create_polban_doc,
 )
 
+GITHUB_REPO_URL = "https://github.com/auliaRachmad/xauusd-candlestick-fusion-241524034"
+REVIEWER_NAME = "241524051 / Muhammad Azzar MannalHadi"
+
 
 def _fmt_ms(d: dict, key: str, digits: int = 2) -> str:
     v = d["metrics_summary"][key]
@@ -72,7 +75,7 @@ def build_modul_11(ctx: dict) -> Path:
 
     add_h1(doc, "1. Lembar Kerja Modul 11: Rencana Data Management & Reproducibility")
     rows = [
-        ["1. Repositori Proyek (Git Lokal)", f"project_xauusd/ (Master Branch, Commit Hash Terverifikasi: {ctx['git_hash']})"],
+        ["1. Repositori Proyek (GitHub Publik)", f"{GITHUB_REPO_URL} (branch main, commit: {ctx['git_hash']}; lokal: project_xauusd/)"],
         ["2. Lingkungan Eksekusi", f"Python {env['python']} | PyTorch {env['torch']} | GPU {env['gpu_name']} | Deterministik (cudnn.deterministic=True)"],
         ["3. Random Seeds Tetap", f"5-seed utama: {env['seeds_5']} | 3-seed Walk-Forward/Lookback: {env['seeds_3']}"],
         ["4. Skrip Reproduksi Otomatis", "reproduce_all.ps1 (fetch_data.py -> pytest -> train_experiments.py -> generate_figures.py -> build_all_modules.py -> verify_docx.py)"],
@@ -140,7 +143,7 @@ def build_modul_12(ctx: dict) -> Path:
         ("15. Instrumen & Koleksi Data", "Skrip fetch_data.py, features.py, candle_renderer.py, dataset.py, PyTorch 2.6.0+cu124; Test set 1H=1.695 bar dengan embargo gap 24 bar."),
         ("16. Kontrol Kualitas Data", "Scaler fit HANYA di Train; normalisasi citra per-window; threshold tau disetel di Validation; diaudit otomatis oleh pytest (4/4 PASSED)."),
         ("17. Analysis Plan", "Mean±SD & 95% CI (r=5); Paired t-test, Wilcoxon, McNemar (alpha=0,05); simulasi Long/Flat/Short spread 2,5 bps; benchmark 800 iter CUDA sync."),
-        ("18. Etika & Reproducibility", f"Bebas PII (data harga publik), Git commit {ctx['git_hash']}, SHA256SUMS.txt, requirements.txt, skrip reproduce_all.ps1, penafian non-finansial."),
+        ("18. Etika & Reproducibility", f"Bebas PII (data harga publik), GitHub {GITHUB_REPO_URL} (commit {ctx['git_hash']}), SHA256SUMS.txt, reproduce_all.ps1."),
         ("19. Target Hasil (Expected)", "Identifikasi objektif metode terbaik per rezim pada batas bebas leakage, dengan latensi inferensi <10 ms/candle dan kontrol risiko lebih baik dari Buy&Hold."),
         ("20. Temuan (Results)", f"1H: M3 unggul AUC ({_fmt_ms(n1h['M3_CandlestickCNN2D'],'roc_auc',4)}, p={st3['roc_auc']['t_pvalue']:.4f} vs M1) & Sharpe ({_fmt_bs(n1h['M3_CandlestickCNN2D'],'sharpe_ratio')}, Ret +{n1h['M3_CandlestickCNN2D']['backtest_summary']['cum_return_pct']['mean']:.2f}%). M4 unggul 1H F1 ({_fmt_ms(n1h['M4_CandleFusionNet'],'macro_f1')}%) & 1D Ret (+24,58%). Latensi M3 {lat['M3_CandlestickCNN2D']['single_mean_ms']:.2f}ms vs M4 {lat['M4_CandleFusionNet']['single_mean_ms']:.2f}ms."),
         ("21. Diskusi & Keterbatasan", "Di bawah rezim Bearish Test 1H (53,45%) dan evaluasi bebas leakage, 2D-CNN (M3) paling tajam menyaring pola visual 1H; M4 paling stabil lintas-fold (std AUC 0,0099) namun H0 M4 vs M1 tak tertolak di 1H. Proxy GC=F & tanpa variabel makro/sentimen."),
@@ -193,17 +196,17 @@ def build_modul_12(ctx: dict) -> Path:
         ["Identitas Sesi Peer-Review", "Keterangan"],
         [
             ["Pemilik Canvas (NIM / Nama)", f"{STUDENT_NIM} / {STUDENT_NAME}"],
-            ["Reviewer Sejawat (Kelompok Lab)", "Rekan Sejawat Kelas D4-TI Metodologi Penelitian (Sesi Lab Minggu 13)"],
+            ["Reviewer Sejawat (Kelompok Lab)", REVIEWER_NAME],
         ],
         [6.5, 20.0],
         9.0,
     )
     review_rows = [
-        ["Apakah masalah didukung bukti nyata?", "[x] Ya  [ ] Tdk", "Didukung statistik langsung GC=F 1H/1D (R² persistence 0,9996 vs DA 49,94%; proporsi wick 57,56%) dan sitasi [12], [13]."],
-        ["Apakah RQ selaras dengan metode analisis?", "[x] Ya  [ ] Tdk", "RQ1–RQ3 terpetakan 1-ke-1 dengan uji statistik (Paired t-test, Wilcoxon, McNemar), ablasi, walk-forward, dan backtest 2,5 bps."],
-        ["Apakah Novelty dinyatakan secara eksplisit?", "[x] Ya  [ ] Tdk", "Jelas membedakan protokol apple-to-apple bebas leakage dari arsitektur fusi GMU CandleFusionNet (M4)."],
-        ["Apakah ada risiko data leakage?", "[ ] Ya  [x] Tdk", "Risiko leakage sudah dimitigasi dengan embargo 24-bar, scaling khusus train, normalisasi citra per-window, dan audit pytest 4/4 lulus."],
-        ["Tindak Lanjut Revisi Berdasarkan Masukan", "Selesai", "Menjelaskan secara eksplisit alasan fenomena threshold 0,50 pada rezim Bearish Test 1H (53,45%) dan menonjolkan keunggulan ROC-AUC serta Sharpe pasca-spread secara objektif."],
+        ["Apakah masalah didukung bukti nyata?", "[x] Ya  [ ] Tdk", "Masalah didukung data GC=F XAU/USD, statistik wick, autocorrelation, persistence R², dan ilustrasi bias data leakage pada studi terdahulu. Bukti 1H dan 1D disajikan secara kuantitatif dan relevan."],
+        ["Apakah RQ selaras dengan metode analisis?", "[x] Ya  [ ] Tdk", "RQ1 selaras dengan benchmark model dan uji statistik, RQ2 dengan ablasi, lookback, dan Walk-Forward, serta RQ3 dengan backtest biaya spread dan pengukuran latensi."],
+        ["Apakah Novelty dinyatakan secara eksplisit?", "[x] Ya  [ ] Tdk", "Kebaruan dinyatakan melalui protokol apple-to-apple bebas leakage serta arsitektur CandleFusionNet ber-GMU yang menggabungkan citra candlestick dan fitur morfologi kausal."],
+        ["Apakah ada risiko data leakage?", "[ ] Ya  [x] Tdk", "Risiko besar telah diminimalkan melalui split kronologis 70/15/15%, embargo 24 bar, scaler khusus Train, normalisasi citra per-window, dan threshold dari Validation. Audit leakage 4/4 juga dinyatakan lulus. Verifikasi implementasi pada repositori tetap diperlukan."],
+        ["Tindak Lanjut Revisi Berdasarkan Masukan", "Selesai", f"Repositori project_xauusd/ telah dipublikasikan secara terbuka ke GitHub ({GITHUB_REPO_URL}, branch main) lengkap dengan tautan langsung ke implementasi anti-leakage (src/dataset.py, src/features.py, src/candle_renderer.py, src/evaluate.py, tests/test_leakage.py), log pytest 4/4 PASSED, evaluation_log.md, dan SHA256SUMS.txt."],
     ]
     add_styled_table(doc, ["Kriteria Evaluasi Logika", "Status", "Catatan Masukan Reviewer & Tindak Lanjut"], review_rows, [6.5, 3.0, 17.0], 8.8)
 
@@ -257,7 +260,7 @@ def _build_proposal_body(doc, ctx: dict, is_final: bool) -> None:
         ["Nama / NIM", f"{STUDENT_NAME} / {STUDENT_NIM}"],
         ["Program Studi / Jurusan", PRODI_INFO],
         ["Mata Kuliah / Semester", COURSE_INFO],
-        ["Lingkungan Uji & Kode", f"project_xauusd/ (Git commit {ctx['git_hash']}, Python {env['python']}, PyTorch {env['torch']}, {env['gpu_name']})"],
+        ["Lingkungan Uji & Kode", f"{GITHUB_REPO_URL} (branch main, commit {ctx['git_hash']}, Python {env['python']}, PyTorch {env['torch']}, {env['gpu_name']})"],
     ]
     add_styled_table(doc, ["Atribut Identitas", "Keterangan"], id_rows, [4.6, 12.0], 9.2)
 
@@ -438,7 +441,7 @@ def _build_proposal_body(doc, ctx: dict, is_final: bool) -> None:
         )
         add_para(
             doc,
-            "(1) Probabilitas keluaran BCE dengan pos_weight pada rezim yang bergeser (Train bullish -> Test bearish 1H) menyebabkan potongan keras p=0,50 cenderung konservatif (Macro-F1 35–39%), sehingga agenda lanjutan perlu menguji kalibrasi temperatur adaptif-rezim; (2) Pengujian memakai proxy GC=F dan biaya spread tetap 2,5 bps tanpa fitur berita/makroekonomi; (3) Repositori terverifikasi SHA-256 (SHA256SUMS.txt) menjamin keterulangan penuh.",
+            f"(1) Probabilitas keluaran BCE dengan pos_weight pada rezim yang bergeser (Train bullish -> Test bearish 1H) menyebabkan potongan keras p=0,50 cenderung konservatif (Macro-F1 35–39%), sehingga agenda lanjutan perlu menguji kalibrasi temperatur adaptif-rezim; (2) Pengujian memakai proxy GC=F dan biaya spread tetap 2,5 bps tanpa fitur berita/makroekonomi; (3) Repositori publik GitHub ({GITHUB_REPO_URL}) beserta 24 sidik jari SHA-256 (SHA256SUMS.txt) menjamin keterulangan dan verifikasi implementasi secara penuh.",
             bold_prefix="Keterbatasan & Etika Reproducibility: ",
         )
     else:
@@ -461,13 +464,28 @@ def _build_proposal_body(doc, ctx: dict, is_final: bool) -> None:
             "Seluruh kode sumber, dataset historis bersih, hasil eksperimen mentah (JSON/CSV), enam grafik resolusi 300 DPI, skrip audit kebocoran data, serta log evaluasi dikemas terpusat dalam repositori Git lokal dan arsip bundel pengumpulan UAS berikut:",
         )
         repo_meta = [
-            ["Repositori Git Lokal", f"project_xauusd/ (branch master, commit terverifikasi: {ctx['git_hash']})"],
+            ["URL Repositori GitHub (Publik & Aktif)", f"{GITHUB_REPO_URL} (branch main, commit terverifikasi: {ctx['git_hash']})"],
+            ["Repositori Git Lokal", f"project_xauusd/ (branch main, commit: {ctx['git_hash']})"],
             ["Arsip Bundel Pengumpulan (ZIP)", "Modul 15/Repository_Kode_dan_Output_project_xauusd_241524034.zip (dibangun bersih via git archive tanpa .venv/cache)"],
-            ["Target URL GitHub (Siap Push)", "https://github.com/auliaRachmad/xauusd-candlestick-fusion-241524034"],
             ["Skrip Reproduksi & Dependensi", "reproduce_all.ps1 & requirements.txt (Python 3.11.9, PyTorch 2.6.0+cu124)"],
             ["Lisensi & Kepatuhan Data", "MIT License (LICENSE); data GC=F Yahoo Finance Chart API untuk riset akademik non-komersial"],
         ]
-        add_styled_table(doc, ["Komponen Repositori", "Lokasi / Spesifikasi Terverifikasi"], repo_meta, [5.0, 11.6], 8.6)
+        add_styled_table(doc, ["Komponen Repositori", "Lokasi / Spesifikasi Terverifikasi"], repo_meta, [5.2, 11.4], 8.5)
+
+        add_para(doc, "Tabel A.2: Tautan Langsung Verifikasi Implementasi & Anti-Leakage (Tindak Lanjut Peer-Review 241524051 – Muhammad Azzar MannalHadi).", space_after=2.0)
+        verify_links = [
+            ["src/dataset.py", f"{GITHUB_REPO_URL}/blob/main/src/dataset.py", "Split kronologis 70/15/15%, embargo L=24, scaler khusus Train"],
+            ["src/features.py", f"{GITHUB_REPO_URL}/blob/main/src/features.py", "10 fitur teknikal + 6 morfologi kausal (t <= t)"],
+            ["src/candle_renderer.py", f"{GITHUB_REPO_URL}/blob/main/src/candle_renderer.py", "Normalisasi citra candlestick 48×48 RGB per-window"],
+            ["src/evaluate.py", f"{GITHUB_REPO_URL}/blob/main/src/evaluate.py", "Threshold tau Validation-only, backtest 2,5 bps, uji statistik"],
+            ["tests/test_leakage.py", f"{GITHUB_REPO_URL}/blob/main/tests/test_leakage.py", "4 unit test otomatis anti-leakage (pytest)"],
+            ["logs/pytest_leakage.log", f"{GITHUB_REPO_URL}/blob/main/logs/pytest_leakage.log", "Bukti eksekusi audit pytest 4 passed in 15.67s"],
+            ["logs/evaluation_log.md", f"{GITHUB_REPO_URL}/blob/main/logs/evaluation_log.md", "Log evaluasi lengkap Exp 1–4, per-seed, & latensi GPU"],
+            ["results/experiment_results.json", f"{GITHUB_REPO_URL}/blob/main/results/experiment_results.json", "Output mentah lengkap JSON Exp 1–4 & kurva ekuitas"],
+            ["results/summary_tables.csv", f"{GITHUB_REPO_URL}/blob/main/results/summary_tables.csv", "Tabel ringkasan CSV Exp 1 (1H) & Exp 4 (1D)"],
+            ["SHA256SUMS.txt", f"{GITHUB_REPO_URL}/blob/main/SHA256SUMS.txt", "24 sidik jari integritas kriptografis SHA-256"],
+        ]
+        add_styled_table(doc, ["Berkas", "Tautan Verifikasi GitHub", "Cakupan Audit / Fungsi"], verify_links, [3.6, 8.2, 4.8], 7.3)
 
         repo_tree = [
             ["data/fetch_data.py, xauusd_1h.csv, xauusd_1d.csv, data_metadata.json", "Pengambilan & dataset bersih GC=F 1H (11.488 bar) dan 1D (2.516 bar) + statistik awal"],
@@ -480,7 +498,7 @@ def _build_proposal_body(doc, ctx: dict, is_final: bool) -> None:
         ]
         add_styled_table(doc, ["Berkas / Direktori", "Fungsi & Artefak Output"], repo_tree, [6.4, 10.2], 8.2)
 
-        add_h1(doc, "LAMPIRAN B: LOG EVALUASI EKSPERIMEN & AUDIT KETERULANGAN")
+        add_h1(doc, "LAMPIRAN B: LOG EVALUASI EKSPERIMEN, AUDIT KETERULANGAN, & REVISI PEER-REVIEW")
         add_para(
             doc,
             "Ringkasan log eksekusi resmi (tersimpan lengkap pada logs/evaluation_log.md dan logs/pytest_leakage.log) memastikan seluruh hasil pada Tabel 1–2 berasal langsung dari eksekusi GPU deterministik tanpa kebocoran data:",
@@ -495,6 +513,15 @@ def _build_proposal_body(doc, ctx: dict, is_final: bool) -> None:
         ]
         add_styled_table(doc, ["Item Log Evaluasi & Audit", "Hasil Terukur & Terverifikasi"], log_rows, [5.4, 11.2], 8.3)
 
+        add_para(doc, f"Log Revisi Berdasarkan Peer-Review (Reviewer: {REVIEWER_NAME}, Modul 12):", space_after=2.0)
+        pr_rev_rows = [
+            ["1. Bukti masalah nyata?", "Ya", "Dipertahankan kuantitatif di BAB I & Tabel 1–2 (1H & 1D)."],
+            ["2. RQ selaras metode?", "Ya", "Dipertahankan 1-ke-1 dengan Exp 1–4 & statistik alpha=0,05."],
+            ["3. Novelty eksplisit?", "Ya", "Ditegaskan pada BAB II.2 & Ringkasan Eksekutif."],
+            ["4. Risiko data leakage?", "Tidak (Perlu verifikasi repo)", f"REVISI SELESAI: Repositori publik diaktifkan di {GITHUB_REPO_URL} beserta tautan langsung ke file anti-leakage pada Tabel A.2 (src/dataset.py, src/features.py, src/candle_renderer.py, src/evaluate.py, tests/test_leakage.py), log pytest 4/4 PASSED, dan SHA256SUMS.txt."],
+        ]
+        add_styled_table(doc, ["Kriteria Peer-Review", "Status", "Tindak Lanjut Revisi di Modul 14 & 15"], pr_rev_rows, [3.8, 3.0, 9.8], 8.1)
+
         add_h1(doc, "LAMPIRAN C: RINGKASAN RESEARCH CANVAS (22 KOMPONEN)")
         add_para(
             doc,
@@ -505,7 +532,7 @@ def _build_proposal_body(doc, ctx: dict, is_final: bool) -> None:
             ["4–5. Tujuan & RQ1–RQ3", "Evaluasi apple-to-apple M0–M4 & CandleFusionNet bebas leakage (RQ1: 1H benchmark; RQ2: ablasi, lookback L, WF 3-Fold, 1D; RQ3: backtest 2,5 bps & latensi)."],
             ["6–9. Literatur, Teori, Gap & Novelty", "14 artikel primer ber-DOI (71,4% terbit 2022–2026); gap komparasi adil 2D-CNN vs LSTM vs fusi GMU; novelty arsitektur CandleFusionNet + audit pytest 4/4."],
             ["10–13. Variabel, Hipotesis & Desain", "10 teknikal + 6 morfologi + citra 48×48; r=5 seed, alpha=0,05, AdamW lr=1e-3; Controlled Computational Experiment."],
-            ["14–18. Dataset, Kontrol & Etika", f"GC=F 1H={m1h['clean_rows']:,}, 1D={m1d['clean_rows']:,} (70/15/15% embargo L=24), scaler khusus Train, 100% bebas PII, Git {ctx['git_hash']} & SHA256SUMS.txt."],
+            ["14–18. Dataset, Kontrol & Etika", f"GC=F 1H={m1h['clean_rows']:,}, 1D={m1d['clean_rows']:,} (70/15/15% embargo L=24), scaler khusus Train, bebas PII, GitHub {GITHUB_REPO_URL} (commit {ctx['git_hash']}) & SHA256SUMS.txt."],
             ["19–22. Hasil, Diskusi & Agenda", f"1H dimenangkan M3 2D-CNN (AUC 0,5262, p=0,0128, Sharpe 3,17, 1,36 ms); 1D dimenangkan M2/M4 (+23,66%/+24,58%). Agenda: kalibrasi probabilitas & perluasan makro/sentimen."],
         ]
         add_styled_table(doc, ["Kelompok Komponen Canvas (1–22)", "Ringkasan Terintegrasi"], canvas_summary, [5.0, 11.6], 8.3)
@@ -550,12 +577,12 @@ def build_modul_14(ctx: dict) -> Path:
         ("Slide 2 — Latar Belakang & Bukti Masalah Empiris (0:45–1:45)", f"Fakta GC=F 1H (n={m1h['clean_rows']:,}): (1) Rata-rata {m1h['mean_wick_share_pct']}% rentang candle adalah sumbu/wick yang diabaikan input Close; (2) Ilusi R² persistence {m1h['persistence_price_r2']} vs DA {m1h['persistence_dir_acc_pct']}%; (3) Autokorelasi lag-1 {m1h['lag1_return_autocorr']} & lonjakan ATR hingga 6,6×.\nSpeaker Note: Tekankan bahwa studi sebelumnya sering terdistorsi data leakage dan R² palsu."),
         ("Slide 3 — Rumusan Masalah, RQ1–RQ3 & Tujuan (1:45–2:45)", "RQ1: Komparasi apple-to-apple M0–M4 di 1H.\nRQ2: Ablasi GMU/morfologi, Walk-Forward 3-Fold & lintas-timeframe 1D.\nRQ3: Backtest spread 2,5 bps vs Buy&Hold & trade-off latensi.\nSpeaker Note: Jelaskan hukum 'RQ menentukan Metode'."),
         ("Slide 4 — State-of-the-Art & Research Gap (2:45–3:45)", "14 Artikel Primer Terverifikasi DOI (71,4% terbit 2022–2026): Gold DL [1]–[5], Candlestick CNN/Fusion [6]–[11], Leakage/Backtest [12]–[14].\nGap: Belum ada benchmark terkontrol bebas leakage pada XAU/USD antara 2D-CNN candlestick, LSTM bermorfologi, dan fusi GMU."),
-        ("Slide 5 — Metodologi, Partisi Embargo & Arsitektur M4 (3:45–5:15)", "Partisi kronologis 70/15/15% + Embargo gap L=24 bar; Scaler khusus Train; 10 fitur dasar + 6 morfologi + citra 48×48 RGB per-window; Audit Pytest 4/4 PASSED.\nArsitektur M1 (55K), M2 (73K), M3 (61K), M4 CandleFusionNet (149K, GMU)."),
+        ("Slide 5 — Metodologi, Partisi Embargo & Arsitektur M4 (3:45–5:15)", f"Partisi kronologis 70/15/15% + Embargo gap L=24 bar; Scaler khusus Train; 10 fitur dasar + 6 morfologi + citra 48×48 RGB per-window; Audit Pytest 4/4 PASSED. Implementasi dapat diverifikasi langsung di {GITHUB_REPO_URL} (src/dataset.py, src/candle_renderer.py, tests/test_leakage.py).\nArsitektur M1 (55K), M2 (73K), M3 (61K), M4 CandleFusionNet (149K, GMU)."),
         ("Slide 6 — Analysis Plan & Protokol Uji (5:15–6:00)", "r=5 seed {42,102,202,302,402}; Paired t-test, Wilcoxon, McNemar (alpha=0,05); Backtest Long/Flat/Short spread 2,5 bps (tau disetel di Val); Benchmark CUDA RTX 4050."),
         ("Slide 7 — Hasil Utama 1H Apple-to-Apple (6:00–7:15)", f"M3 2D-CNN tertinggi ROC-AUC ({n1h['M3_CandlestickCNN2D']['metrics_summary']['roc_auc']['mean']:.4f}, p={st3['roc_auc']['t_pvalue']:.4f} vs M1) & Sharpe ({n1h['M3_CandlestickCNN2D']['backtest_summary']['sharpe_ratio']['mean']:.2f}, Ret +{n1h['M3_CandlestickCNN2D']['backtest_summary']['cum_return_pct']['mean']:.2f}% vs Buy&Hold -19,74%).\nM4 unggul Macro-F1 ({n1h['M4_CandleFusionNet']['metrics_summary']['macro_f1']['mean']:.2f}%)."),
         ("Slide 8 — Hasil Ablasi, Walk-Forward & Lintas-Timeframe 1D (7:15–8:30)", f"Walk-Forward 3-Fold: M4 varians AUC terkecil (std=0,0099). Pada 1D ({m1d['clean_rows']:,} bar): M2 (AUC 0,5180, F1 48,40%) dan M4 (Return +{n1d['M4_CandleFusionNet']['backtest_summary']['cum_return_pct']['mean']:.2f}%) mengungguli M1 (-3,19%)."),
         ("Slide 9 — Trade-off Komputasi & Efisiensi Latensi (8:30–9:15)", f"M1: {lat['M1_BaselineLSTM']['single_mean_ms']:.2f} ms | M3: {lat['M3_CandlestickCNN2D']['single_mean_ms']:.2f} ms (25.481 cps) | M2: {lat['M2_Conv1DLSTM']['single_mean_ms']:.2f} ms | M4: {lat['M4_CandleFusionNet']['single_mean_ms']:.2f} ms (8.823 cps). Semua layak real-time 1H."),
-        ("Slide 10 — Kontribusi, Kesimpulan & Reproducibility (9:15–10:00)", f"Kesimpulan jujur: M3 terbaik untuk intraday 1H; M2/M4 lebih unggul di 1D. Repositori Git ({ctx['git_hash']}) + SHA256SUMS + reproduce_all.ps1."),
+        ("Slide 10 — Kontribusi, Kesimpulan & Reproducibility (9:15–10:00)", f"Kesimpulan jujur: M3 terbaik untuk intraday 1H; M2/M4 lebih unggul di 1D. Repositori publik GitHub: {GITHUB_REPO_URL} (branch main, commit {ctx['git_hash']}) + SHA256SUMS.txt + reproduce_all.ps1."),
     ]
     add_styled_table(doc, ["Nomor & Judul Slide", "Isi Visual & Speaker Notes (10 Menit)"], slides, [4.6, 12.0], 8.6)
 
@@ -575,9 +602,22 @@ def build_modul_14(ctx: dict) -> Path:
         ["7. Apakah biaya spread 2,5 bps cukup realistis untuk XAU/USD?", "Ya. 2,5 bps (0,025%) setara ~0,75–1,00 USD/oz pada harga emas 3.000–4.000 USD/oz, mencerminkan spread + komisi broker ECN ritel maupun institusional."],
         ["8. Mengapa memilih 48×48 piksel dan bukan 224×224 seperti ResNet?", "Pada jendela 24 candlestick, 48×48 memberi lebar 2 piksel/candle yang tajam dan cepat (~78 MB RAM total, latensi 1,36 ms) sekaligus menjaga jumlah parameter M3 (61K) sebanding (apple-to-apple) dengan M1 LSTM (55K)."],
         ["9. Bagaimana keterbatasan penelitian ini untuk Skripsi/TA nanti?", "Belum memasukkan variabel fundamental/sentimen berita makro (FOMC, DXY) serta kalibrasi probabilitas adaptif antar-rezim; keduanya menjadi agenda pengembangan langsung pada TA."],
-        ["10. Bagaimana penguji memverifikasi keaslian angka pada laporan?", "Tinggal jalankan .\\reproduce_all.ps1 di folder project_xauusd/ atau cek sidik jari SHA256SUMS.txt dan riwayat commit Git d6bbad0."],
+        ["10. Bagaimana penguji memverifikasi keaslian angka & implementasi anti-leakage?", f"Buka {GITHUB_REPO_URL} atau jalankan: git clone {GITHUB_REPO_URL}.git ; lalu periksa src/dataset.py, src/candle_renderer.py, jalankan pytest -v tests/test_leakage.py (4/4 PASSED), .\\reproduce_all.ps1, serta cocokkan SHA256SUMS.txt (commit {ctx['git_hash']})."],
     ]
     add_styled_table(doc, ["Pertanyaan Kritis Panel Penguji", "Jawaban Ilmiah Berbasis Bukti"], qa_rows, [5.4, 11.2], 8.5)
+
+    add_h1(doc, "4. Log Revisi Berdasarkan Masukan Peer-Review (Modul 12 -> Final Modul 15)")
+    add_para(
+        doc,
+        f"Hasil peer-review pada dokumen kompilasi Modul 12 oleh {REVIEWER_NAME} telah ditindaklanjuti sepenuhnya untuk persiapan presentasi Modul 14 dan naskah final Modul 15:",
+    )
+    rev_m14 = [
+        ["1. Masalah didukung bukti nyata?", "Ya", "Bukti GC=F 1H/1D (wick, autocorr, R² persistence) dan bias studi terdahulu dipertahankan pada Slide 2."],
+        ["2. RQ selaras dengan metode?", "Ya", "Pemetaan RQ1–RQ3 ke benchmark, ablasi, WF 3-Fold, 1D, backtest 2,5 bps, dan latensi diperjelas pada Slide 3 & 6."],
+        ["3. Novelty dinyatakan eksplisit?", "Ya", "Fokus protokol apple-to-apple bebas leakage & GMU CandleFusionNet ditegaskan pada Slide 4–5."],
+        ["4. Risiko data leakage?", "Tidak — \"Verifikasi implementasi pada repositori tetap diperlukan\"", f"REVISI: Repositori project_xauusd/ dipublikasikan ke {GITHUB_REPO_URL} (branch main, commit {ctx['git_hash']}); Slide 5, Slide 10, Q&A #10, serta Tabel A.2 Modul 15 memuat tautan langsung ke src/dataset.py, src/features.py, src/candle_renderer.py, src/evaluate.py, tests/test_leakage.py, dan logs/pytest_leakage.log."],
+    ]
+    add_styled_table(doc, ["Kriteria Evaluasi", "Status Review", "Tindak Lanjut Revisi (Modul 14 & 15)"], rev_m14, [3.8, 3.6, 9.2], 8.3)
 
     out = WORKSPACE / "Modul 14" / "Modul_14_Simulasi_Presentasi_dan_Defense_Proposal_241524034.docx"
     doc.save(str(out))
